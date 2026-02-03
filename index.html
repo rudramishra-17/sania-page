@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only For You ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{min-height:100vh;overflow:hidden;}
+
+.page{
+  display:none;
+  min-height:100vh;
+  background-size:cover;
+  background-position:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px;
+}
+.active{display:flex;}
+
+.overlay{
+  background:rgba(255,255,255,0.85);
+  padding:40px;
+  border-radius:30px;
+  max-width:800px;
+}
+
+h1{color:#b30059;margin-bottom:20px;}
+p{font-size:19px;line-height:1.7;color:#4d0033;}
+
+button{
+  margin:15px;
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+.no{background:#aaa;}
+
+.coupons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.coupon{
+  background:rgba(255,255,255,0.9);
+  padding:30px;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1" style="background-image:url('images/couple1.jpg')">
+  <div class="overlay">
+    <h1>Hey Sania ❤️</h1>
+
+    <p>
+      We first met on <b>28 April 2022</b><br>
+      Together since <b>11 May 2022</b>
+    </p>
+
+    <p id="counter"></p>
+
+    <p>
+      I’ve been trying for you for <b>2 years</b> —  
+      because real feelings don’t give up.
+    </p>
+
+    <button onclick="startMusic(); go('p2')">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 2 YES / NO -->
+<div class="page" id="p2" style="background-image:url('images/couple2.jpg')">
+  <div class="overlay">
+    <h1>Do you like me? 🥺</h1>
+    <button id="yesBtn" onclick="go('p3')">YES ❤️</button>
+    <button class="no" onclick="growYes()">NO 🙄</button>
+  </div>
+</div>
+
+<!-- PAGE 3 LETTER -->
+<div class="page" id="p3" style="background-image:url('images/hearts.gif')">
+  <div class="overlay">
+    <p>
+      I’m yours, you’re mine —  
+      not as possession, but as choice.
+    </p>
+    <p>
+      I don’t promise perfection,  
+      I promise effort and honesty.
+    </p>
+    <button onclick="go('pShayari')">Next</button>
+  </div>
+</div>
+
+<!-- PAGE SHAYARI -->
+<div class="page" id="pShayari" style="background-image:url('images/hearts.gif')">
+  <div class="overlay">
+    <h1>Mere jaisa pyar kar payega kya?</h1>
+
+    <p>Mere se ache bahut milenge tumhe lekin<br>
+    mere jaisa pyar karne wala milega kya…</p>
+
+    <p>Wo tumhe rote hue mein bhi hasa dena<br>
+    koi aur hasa payega kya…</p>
+
+    <p>Bahut sundar hoga mere se lekin<br>
+    kya khud mein tumhe dekh payega kya…</p>
+
+    <p>Wadein to hoti rahengi lekin<br>
+    meri tarah nibha payega kya…</p>
+
+    <p>Aur galti chahe kisi ki bhi ho maafi maang kar<br>
+    pyaar se manayega kya…</p>
+
+    <p>Maine maana koi mujhse lakh acha ho lekin<br>
+    apne dil mein tumhe meri tarah<br>
+    shehzadi bana ke rakh payega kya…</p>
+
+    <button onclick="go('p4')">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 4 COUPONS -->
+<div class="page" id="p4" style="background-image:url('images/hearts.gif')">
+  <div class="overlay">
+    <h1>Your Lifetime Coupons 🎟️</h1>
+    <div class="coupons">
+      <div class="coupon" onclick="openCoupon('hangout')">Unlimited Hangouts 🫶</div>
+      <div class="coupon" onclick="openCoupon('dates')">Unlimited Dates 🌙✨</div>
+      <div class="coupon" onclick="openCoupon('video')">Unlimited Video Calls 📹❤️</div>
+      <div class="coupon" onclick="openCoupon('voice')">Unlimited Voice Notes 🎧💌</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 COUPON DETAIL -->
+<div class="page" id="p5">
+  <div class="overlay">
+    <h1 id="couponTitle"></h1>
+    <p id="couponText"></p>
+    <button onclick="go('p4')">Back</button>
+    <button onclick="go('p6')">Next</button>
+  </div>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div class="page" id="p6" style="background-image:url('images/couple1.jpg')">
+  <div class="overlay">
+    <p>This is not pressure — just honesty.</p>
+    <h1>So you’re coming with me, right? ❤️</h1>
+    <button onclick="finalYes()">YES 🥹</button>
+    <button class="no" onclick="growYes()">NO 😒</button>
+  </div>
+</div>
+
+<script>
+let yesSize = 18;
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function growYes(){
+  yesSize += 8;
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+}
+
+function startMusic(){
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;
+  music.play();
+}
+
+// COUNTER
+const startDate = new Date("2022-05-11");
+function updateCounter(){
+  const now = new Date();
+  const days = Math.floor((now - startDate)/(1000*60*60*24));
+  document.getElementById("counter").innerText =
+    `We’ve been together for ${days} days 🤍`;
+}
+updateCounter();
+setInterval(updateCounter, 3600000);
+
+// COUPON DETAIL
+function openCoupon(type){
+  if(type==="hangout"){
+    couponTitle.innerText="Unlimited Hangouts 🫶";
+    couponText.innerText="Every moment, every place — as long as it’s us.";
+  }
+  if(type==="dates"){
+    couponTitle.innerText="Unlimited Dates 🌙✨";
+    couponText.innerText="From coffee to long walks, memories unlimited.";
+  }
+  if(type==="video"){
+    couponTitle.innerText="Unlimited Video Calls 📹❤️";
+    couponText.innerText="No distance can stop us from seeing each other.";
+  }
+  if(type==="voice"){
+    couponTitle.innerText="Unlimited Voice Notes 🎧💌";
+    couponText.innerText="So you can hear me whenever you miss me.";
+  }
+  go('p5');
+}
+
+function finalYes(){
+  document.querySelector('#p6 .overlay').innerHTML =
+    `<h1>Thank you, Sania ❤️</h1>
+     <p>I knew it… and it means everything.</p>`;
+}
+</script>
+
+</body>
+</html>
